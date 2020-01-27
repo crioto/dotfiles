@@ -1,0 +1,227 @@
+[colors]
+background = #00030a13
+background-alt = #1b5058
+foreground = #3F618C
+foreground-alt = #ffb454
+primary = #C9DBF2
+secondary = #698EBF
+alert = #2f8b99
+green = #d9a036
+
+
+;=====================================================
+; bar settings
+;=====================================================
+[bar/mybar]
+monitor = HDMI-2
+width = 100%
+height = 28
+offset-x = 0
+offset-y = 0
+locale = en_US.UTF-8
+
+background = ${colors.background}
+foreground = ${colors.foreground}
+
+overline-size = 0
+overline-color = #f00
+underline-size = 2
+underline-color = ${colors.primary}
+
+border-bottom-size = 0
+border-bottom-color = ${colors.primary}
+
+padding-left = 1
+padding-right = 1
+
+module-margin-left = 0
+module-margin-right = 1
+
+font-0 = "misc ohsnap:pixelsize=12;0"
+font-1 = unifont:pixelsize=8:Tewi:fontformat=truetype;0
+font-2 = FontAwesome:pixelsize=11;2
+font-3 = WunconSiji:pixelsize=14;0
+font-4 = cryptocoins:style=Regular;0
+
+modules-left = i3
+modules-center = date
+modules-right = volume cpu memory eth lswitch powermenu
+
+tray-position = right
+tray-padding = 1
+
+;[bar/leftbar]
+;monitor = HDMI-1
+;width = 100%
+;height = 28
+;offset-x = 0
+;offset-y = 0
+;locale = en_US.UTF-8
+
+;background = ${colors.background}
+;foreground = ${colors.foreground}
+
+;overline-size = 0
+;poverline-color = #f00
+;underline-size = 2
+;underline-color = ${colors.primary}
+
+;border-bottom-size = 0
+;border-bottom-color = ${colors.primary}
+
+;padding-left = 1
+;padding-right = 1
+
+;module-margin-left = 0
+;module-margin-right = 1
+
+;font-0 = "misc ohsnap:pixelsize=12;0"
+;font-1 = unifont:pixelsize=8:Tewi:fontformat=truetype;0
+;font-2 = FontAwesome:pixelsize=11;2
+;font-3 = WunconSiji:pixelsize=14;0
+
+;modules-left = i3
+;modules-center = date
+;modules-right = volume cpu memory eth powermenu
+
+;tray-position = right
+;tray-padding = 1
+
+;=====================================================
+; global wm settings
+;=====================================================
+[global/wm]
+margin-top = 0
+margin-bottom = 0
+
+
+;=====================================================
+; modules
+;=====================================================
+[module/i3]
+type = internal/i3
+
+pin-workspaces = true
+strip-wsnumbers = true
+enable-scroll = false
+
+label-focused = %name%
+label-focused-foreground = ${colors.primary}
+label-focused-padding = 1
+label-focused-underline = ${colors.primary}
+
+label-unfocused = %name%
+label-unfocused-padding = 1
+label-unfocused-foreground = ${colors.secondary}
+
+label-urgent = %name%
+label-urgent-foreground = ${colors.alert}
+label-urgent-padding = 1
+
+label-visible = %name%
+label-visible-padding = 1
+
+
+[module/cpu]
+type = internal/cpu
+interval = 1.0
+format-prefix = " "
+format-prefix-foreground = ${colors.primary}
+label = %percentage%%
+
+[module/memory]
+type = internal/memory
+interval = 1
+format-prefix = " "
+format-prefix-foreground = ${colors.primary}
+label = %percentage_used%%
+
+
+[module/eth]
+type = internal/network
+interface = wlo1
+interval = 3.0
+
+label-connected = %{F#d9a036} %{F-}wlo1
+;label-connected-foreground = ${colors.primary}
+
+label-disconnected = "wlo1 off"
+label-disconnected-foreground = ${colors.green}
+
+
+[module/netstat]
+type = internal/network
+interface = wlo1
+interval 3.0
+label-connected = %{F#ff0000}up %{F-}%upspeed% %{F#00ff00}dl %{F-}%downspeed%
+
+
+[module/powermenu]
+type = custom/menu
+
+format-spacing = 1
+
+label-open =
+label-open-foreground = ${colors.primary}
+label-close = back
+label-separator = |
+label-separator-foreground = ${colors.secondary}
+
+menu-0-0 = lock
+menu-0-0-exec = xscreensaver-command -lock
+menu-0-1 = reboot
+menu-0-1-exec = reboot
+menu-0-2 = poweroff
+menu-0-2-exec = poweroff
+
+
+[module/volume]
+type = internal/alsa
+
+format-volume = <label-volume> <bar-volume>
+label-volume = %percentage%%
+label-volume-foreground = ${root.foreground}
+label-muted =  
+
+bar-volume-width = 10
+bar-volume-foreground-0 = ${colors.green}
+bar-volume-foreground-1 = ${colors.green}
+bar-volume-foreground-2 = ${colors.green}
+bar-volume-foreground-3 = ${colors.green}
+bar-volume-foreground-4 = ${colors.green}
+bar-volume-foreground-5 = ${colors.green}
+bar-volume-foreground-6 = ${colors.green}
+bar-volume-foreground-7 = ${colors.green}
+bar-volume-foreground-8 = ${colors.green}
+bar-volume-foreground-9 = ${colors.alert}
+
+bar-volume-gradient = false
+bar-volume-indicator = |
+bar-volume-indicator-font = 2
+bar-volume-fill = ─
+bar-volume-fill-font = 2
+bar-volume-empty = ─
+bar-volume-empty-font = 2
+
+
+[module/date]
+type = internal/date
+interval = 1
+date = %a %d %b
+time = %H:%M:%S
+label = %{F#c9dbf2}%date%%{F-}%{F#c9dbf2} %time%%{F-}
+
+;[module/crypto]
+;type = custom/script
+;interval = 300
+;exec = /home/crioto/.config/polybar/crypto.py
+
+[module/wakatime]
+type = custom/script
+interval = 60
+exec = /home/crioto/.config/polybar/wakatime
+
+[module/lswitch]
+type = custom/script
+interval = 1
+exec = /home/crioto/.config/polybar/lswitch
